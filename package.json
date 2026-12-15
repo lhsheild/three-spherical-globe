@@ -4,6 +4,10 @@
   "description": "Reusable Three.js WebGPU spherical quadtree globe component — plug in your own DOM (imagery) and DEM (terrain) tile URL templates and get a Cesium-style on-demand 3D globe.",
   "license": "MIT",
   "private": false,
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.js",
