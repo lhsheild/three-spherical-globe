@@ -1,0 +1,63 @@
+{
+  "name": "three-spherical-globe",
+  "version": "0.1.0",
+  "description": "Reusable Three.js WebGPU spherical quadtree globe component — plug in your own DOM (imagery) and DEM (terrain) tile URL templates and get a Cesium-style on-demand 3D globe.",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "main": "src/index.ts",
+  "module": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./vue": "./src/vue/SphericalGlobe.ts"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "threejs",
+    "webgpu",
+    "globe",
+    "quadtree",
+    "tile-pyramid",
+    "dem",
+    "dom",
+    "terrarium",
+    "terrain",
+    "gis",
+    "cesium-like",
+    "vue3"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lhsheild/three-spherical-globe.git"
+  },
+  "homepage": "https://github.com/lhsheild/three-spherical-globe#readme",
+  "bugs": {
+    "url": "https://github.com/lhsheild/three-spherical-globe/issues"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "three": ">=0.170.0",
+    "vue": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.3",
+    "vue": "^3.5.47"
+  }
+}
