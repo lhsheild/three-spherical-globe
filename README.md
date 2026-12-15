@@ -30,12 +30,29 @@
 
 ## 快速开始
 
-组件本身零构建依赖：把 `src/` 目录复制到你的项目（或作为 git submodule / 路径依赖引入）即可。只需要 `three >= 0.170`；用 Vue 封装时再加 `vue >= 3`。
+组件以 **ESM npm 包** 形式发布（`dist/index.js` + 类型声明 `dist/index.d.ts`，`three` / `vue` 作为 peer 依赖不打进包；纯 ESM，与 three 本身一致）。
 
 ```bash
-# 直接作为依赖安装（Vite / TS 项目可直接 import 源码）
-pnpm add github:lhsheild/three-spherical-globe
+npm install three-spherical-globe three        # 或 pnpm add / yarn add
+# 用 Vue 封装时再装 vue（>= 3）
+npm install three-spherical-globe three vue
 ```
+
+- 入口：`three-spherical-globe` → `dist/index.js`（类型 `dist/index.d.ts`）
+- Vue 入口：`three-spherical-globe/vue` → `dist/vue.js`（类型 `dist/vue/SphericalGlobe.d.ts`）
+- 包内同时附带 `src/` 源码，想直接拷源码改也行；`package.json` 已声明 `exports` / `types` / `sideEffects: false`。
+- 尚未发布到 npm 时，也可以直接从 GitHub 或本地 tarball 安装：`pnpm add github:lhsheild/three-spherical-globe` 或 `pnpm add ./three-spherical-globe-0.1.0.tgz`。
+
+维护者发布流程（在本仓库）：
+
+```bash
+pnpm install
+pnpm run build          # 构建 dist/index.js、dist/vue.js、dist/chunks/* 与 .d.ts
+pnpm pack               # 生成 three-spherical-globe-0.1.0.tgz，可先本地验证
+npm publish --access public
+```
+
+`pnpm run dev` 起 demo（5174）；`pnpm run build:demo` 构建 demo 静态站到 `dist-demo/`。
 
 ### 原生用法（任何框架）
 

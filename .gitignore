@@ -1,6 +1,9 @@
 node_modules/
 dist/
+dist-demo/
+*.tgz
 *.tsbuildinfo
+.pkg-test/
 .env.local
 .env.*.local
 *.log

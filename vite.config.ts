@@ -13,5 +13,5 @@ const demProxy = {
 export default defineConfig({
   server: { host: '127.0.0.1', port: 5174, proxy: demProxy },
   preview: { host: '127.0.0.1', port: 4174, proxy: demProxy },
-  build: { target: 'esnext', chunkSizeWarningLimit: 3000, outDir: 'dist' },
+  build: { target: 'esnext', chunkSizeWarningLimit: 3000, outDir: 'dist-demo' },
 });
